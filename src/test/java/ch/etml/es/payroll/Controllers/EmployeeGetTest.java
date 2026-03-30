@@ -2,6 +2,7 @@ package ch.etml.es.payroll.Controllers;
 
 import ch.etml.es.payroll.Entities.Employee;
 import ch.etml.es.payroll.PayrollApplication;
+import ch.etml.es.payroll.Repositories.DepartmentRepository;
 import ch.etml.es.payroll.Repositories.EmployeeRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -31,11 +32,15 @@ class EmployeeGetTest {
     @Autowired
     private EmployeeRepository employeeRepository;
 
+    @Autowired
+    private DepartmentRepository departmentRepository;
+
     private Employee existingEmployee;
 
     @BeforeEach
     void given_an_existing_employee() {
         // GIVEN
+        departmentRepository.deleteAll();
         employeeRepository.deleteAll();
 
         Employee employee = new Employee("Doe", "Supervisor");

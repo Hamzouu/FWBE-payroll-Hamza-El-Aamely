@@ -30,7 +30,7 @@ After cloning this repository:
 * Run the api with the dev profile (inject test data)
 
 ```bash
-    mvn spring-boot:run -Dspring-boot.run.profiles=dev
+    mvn spring-boot:run -D spring-boot.run.profiles=dev
 ```
 
 ```
